@@ -1,9 +1,9 @@
 {
-  "version": "0.23.0",
-  "rev": "4ca9cb07a1de312eb698b291a707dcd456c62f63",
-  "sourceDate": "2026-12-09T05:37:54Z",
-  "hash": "sha256-xR1PJINWlbrGCR/7B5ChNPZVGIsubrYgvCx/vA4tQJ4=",
-  "pnpmDepsHash": "sha256-RgQCuwYMTJ229i657LCkWC7eWEFG2/OD0bw4URKqx20=",
+  "version": "0.25.0",
+  "rev": "7c7b01c549ee1b9a4fbcd4dc0b143af668831338",
+  "sourceDate": "2026-12-10T15:38:40Z",
+  "hash": "sha256-HV9k1W9Kq77S3//uDA0ZGS4Kf2hJnzlIYHsaCHa9yOo=",
+  "pnpmDepsHash": "sha256-2se9RmvDWuUJT9IBgSWjJRgWjYdEiEt9lEih/4/nRN4=",
   "prismaEngineRev": "d1b3f377ca835d73fd50954a5e22128b9ebdd6b8",
   "prismaEngineHashes": {
     "x86_64-linux": "sha256-WCf1YUkZPwJJsvS4pk5gwwDDEp7WUUutChHDQOHP+tY=",
