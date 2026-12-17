@@ -5,7 +5,7 @@
   fetchPnpmDeps,
   callPackage,
   pnpmConfigHook,
-  nodejs_24,
+  nodejs_26,
   makeWrapper,
   python3,
   fetchurl,
@@ -17,11 +17,11 @@
 
 let
   metadata = builtins.fromJSON (builtins.readFile ../VERSION.json);
-  pnpm = callPackage ./pnpm.nix { };
+  pnpm = callPackage ./pnpm.nix { nodejs = nodejs_26; };
   enginePlatform =
     if stdenv.hostPlatform.isx86_64 then "debian-openssl-3.0.x" else "linux-arm64-openssl-3.0.x";
   runtimePath = lib.makeBinPath [
-    nodejs_24
+    nodejs_26
     pnpm
   ];
   schemaEngine =
@@ -62,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [
-    nodejs_24
+    nodejs_26
     pnpm
     pnpmConfigHook
     makeWrapper
@@ -98,21 +98,21 @@ stdenv.mkDerivation (finalAttrs: {
     mkdir -p "$out/lib/rakazo" "$out/bin"
     cp -r . "$out/lib/rakazo/"
     for service in api worker; do
-      makeWrapper ${nodejs_24}/bin/node "$out/bin/rakazo-$service" \
+      makeWrapper ${nodejs_26}/bin/node "$out/bin/rakazo-$service" \
         --chdir "$out/lib/rakazo/apps/$service" \
         --add-flags "--enable-source-maps dist/index.js" \
         --prefix PATH : ${runtimePath}
     done
-    makeWrapper ${nodejs_24}/bin/node "$out/bin/rakazo-migrate" \
+    makeWrapper ${nodejs_26}/bin/node "$out/bin/rakazo-migrate" \
       --chdir "$out/lib/rakazo/apps/api" \
       --add-flags "--enable-source-maps dist/cli/migrate-database.js" \
       --set PRISMA_SCHEMA_ENGINE_BINARY ${schemaEngine}/bin/schema-engine \
       --prefix PATH : ${runtimePath}
-    makeWrapper ${nodejs_24}/bin/node "$out/bin/rakazo-web" \
+    makeWrapper ${nodejs_26}/bin/node "$out/bin/rakazo-web" \
       --chdir "$out/lib/rakazo/apps/web" \
       --run 'set -- --host "''${WEB_HOST:-127.0.0.1}" "$@"' \
       --add-flags "node_modules/vite/bin/vite.js preview --configLoader runner" \
-      --prefix PATH : ${lib.makeBinPath [ nodejs_24 ]}
+      --prefix PATH : ${lib.makeBinPath [ nodejs_26 ]}
     runHook postInstall
   '';
 

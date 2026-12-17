@@ -2,7 +2,7 @@
   lib,
   stdenvNoCC,
   fetchurl,
-  nodejs_24,
+  nodejs,
   makeWrapper,
   autoPatchelfHook,
   stdenv,
@@ -46,11 +46,11 @@ stdenvNoCC.mkDerivation {
     tar -xOf "$binarySrc" package/THIRD-PARTY-NOTICES.md > "$out/libexec/pnpm/NATIVE-THIRD-PARTY-NOTICES.md"
     chmod +x "$out/libexec/pnpm/pnpm"
     makeWrapper "$out/libexec/pnpm/pnpm" "$out/bin/pnpm" \
-      --prefix PATH : ${lib.makeBinPath [ nodejs_24 ]}
+      --prefix PATH : ${lib.makeBinPath [ nodejs ]}
     runHook postInstall
   '';
   passthru = {
     majorVersion = "12";
-    nodejs-slim = nodejs_24;
+    nodejs-slim = nodejs;
   };
 }
